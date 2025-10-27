@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orphan Aid - Donor Home</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: #f9fafb;
+            color: #1f2a44;
+            overflow-x: hidden;
+            line-height: 1.8;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: linear-gradient(90deg, #1e3a8a, #3b82f6);
+            padding: 24px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .navbar .logo {
+            color: #fff;
+            font-size: 30px;
+            font-weight: 700;
+            text-decoration: none;
+            letter-spacing: 0.5px;
+        }
+
+        .navbar .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        .navbar .nav-links li a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            transition: color 0.3s, transform 0.3s;
+        }
+
+        .navbar .nav-links li a:hover {
+            color: #dbeafe;
+            transform: translateY(-2px);
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #1e40af;
+            min-width: 200px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            z-index: 1;
+            border-radius: 8px;
+            top: 100%;
+            left: 0;
+            padding: 8px 0;
+        }
+
+        .dropdown-content a {
+            color: #fff;
+            padding: 12px 20px;
+            display: block;
+            text-decoration: none;
+            font-size: 14px;
+            transition: background-color 0.3s;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #3b82f6;
+            border-radius: 5px;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+            margin-top: 80px;
+            overflow: hidden;
+        }
+
+        .hero .slideshow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .hero .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 1.2s ease-in-out;
+        }
+
+        .hero .slide.active {
+            opacity: 1;
+        }
+
+        .hero .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.45));
+            z-index: 0;
+        }
+
+        .hero .content {
+            max-width: 1000px;
+            padding: 40px;
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            opacity: 0;
+            transform: translateY(-50px);
+            animation: slideInDown 1.2s ease-out forwards;
+        }
+
+        .hero p {
+            font-size: 20px;
+            font-weight: 400;
+            margin-bottom: 32px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 20px;
+            line-height: 1.7;
+            opacity: 0;
+            transform: translateY(50px);
+            animation: slideInUp 1.2s ease-out forwards 0.3s;
+        }
+
+        .hero .btn {
+            background: linear-gradient(90deg, #3b82f6, #1e40af);
+            color: #fff;
+            padding: 16px 36px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 18px;
+            transition: background 0.3s, transform 0.3s, box-shadow 0.3s;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 1.2s ease-out forwards 0.6s;
+        }
+
+        .hero .btn:hover {
+            background: linear-gradient(90deg, #1e40af, #1e3a8a);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+        }
+
+        /* About Section */
+        .about {
+            padding: 100px 24px;
+            max-width: 1280px;
+            margin: 0 auto;
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+            margin-top: 60px;
+            margin-bottom: 60px;
+        }
+
+        .about h2 {
+            text-align: center;
+            font-size: 40px;
+            font-weight: 700;
+            margin-bottom: 32px;
+            color: #1e3a8a;
+        }
+
+        .about p {
+            font-size: 18px;
+            font-weight: 400;
+            color: #4b5563;
+            line-height: 1.8;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* Dashboard Section */
+        .dashboard-container {
+            padding: 100px 24px;
+            max-width: 1280px;
+            margin: 0 auto;
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+            margin-top: 60px;
+            margin-bottom: 60px;
+        }
+
+        .dashboard-title {
+            text-align: center;
+            font-size: 40px;
+            font-weight: 700;
+            margin-bottom: 32px;
+            color: #1e3a8a;
+        }
+
+        .welcome-message {
+            text-align: center;
+            font-size: 18px;
+            font-weight: 400;
+            color: #4b5563;
+            line-height: 1.8;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 32px;
+            padding: 32px;
+        }
+
+        .dashboard-card {
+            background: linear-gradient(145deg, #ffffff, #f8fafc);
+            border: none;
+            border-radius: 12px;
+            padding: 32px;
+            text-align: center;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            transition: transform 0.4s ease, box-shadow 0.4s ease, background 0.4s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+            background: linear-gradient(145deg, #f1f5f9, #ffffff);
+        }
+
+        .dashboard-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, #3b82f6, #1e40af);
+            transition: height 0.4s ease;
+        }
+
+        .dashboard-card:hover::before {
+            height: 10px;
+        }
+
+        .dashboard-card h4 {
+            margin: 16px 0 12px;
+            font-size: 1.6rem;
+            color: #1e3a8a;
+            font-weight: 600;
+        }
+
+        .dashboard-card p {
+            margin: 0 0 24px;
+            font-size: 1rem;
+            color: #4b5563;
+            line-height: 1.7;
+            padding: 12px;
+        }
+
+        .dashboard-card .btn {
+            margin-top: 16px;
+            width: 100%;
+            padding: 14px;
+            font-size: 1rem;
+            font-weight: 600;
+            background: linear-gradient(90deg, #3b82f6, #1e40af);
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .dashboard-card .btn:hover {
+            background: linear-gradient(90deg, #1e40af, #1e3a8a);
+            transform: scale(1.05);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .dashboard-card i {
+            font-size: 3rem;
+            color: #3b82f6;
+            margin-bottom: 16px;
+            transition: transform 0.4s ease;
+        }
+
+        .dashboard-card:hover i {
+            transform: scale(1.15);
+        }
+
+        /* Categories Section */
+        .categories {
+            padding: 100px 24px;
+            max-width: 1280px;
+            margin: 0 auto;
+            margin-bottom: 60px;
+        }
+
+        .categories h2 {
+            text-align: center;
+            font-size: 40px;
+            font-weight: 700;
+            margin-bottom: 40px;
+            color: #1e3a8a;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+        }
+
+        .category-card {
+            background-color: #fff;
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transform: translateY(50px);
+            opacity: 0;
+            transition: transform 0.6s, opacity 0.6s, box-shadow 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+        }
+
+        .category-card.visible {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .category-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 16px;
+        }
+
+        .category-card h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #1e3a8a;
+        }
+
+        .category-card p {
+            font-size: 1rem;
+            color: #4b5563;
+            line-height: 1.7;
+            padding: 12px;
+        }
+
+        /* Orphanages Section */
+        .orphanages {
+            padding: 100px 24px;
+            background-color: #f1f5f9;
+            margin-bottom: 60px;
+        }
+
+        .orphanages h2 {
+            text-align: center;
+            font-size: 40px;
+            font-weight: 700;
+            margin-bottom: 40px;
+            color: #1e3a8a;
+        }
+
+        .orphanage-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 32px;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .orphanage-card {
+            background-color: #fff;
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            transform: translateY(50px);
+            opacity: 0;
+            transition: transform 0.6s, opacity 0.6s, box-shadow 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .orphanage-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+        }
+
+        .orphanage-card.visible {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .orphanage-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 16px;
+        }
+
+        .orphanage-card h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #1e3a8a;
+        }
+
+        .orphanage-card p {
+            font-size: 1rem;
+            color: #4b5563;
+            line-height: 1.7;
+            padding: 12px;
+        }
+
+        /* Photo Gallery Section */
+        .gallery {
+            padding: 100px 24px;
+            max-width: 1280px;
+            margin: 0 auto;
+            margin-bottom: 60px;
+        }
+
+        .gallery h2 {
+            text-align: center;
+            font-size: 40px;
+            font-weight: 700;
+            margin-bottom: 40px;
+            color: #1e3a8a;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            transform: translateY(50px);
+            opacity: 0;
+            transition: transform 0.6s, opacity 0.6s, box-shadow 0.4s;
+            cursor: pointer;
+        }
+
+        .gallery-item.visible {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 12px;
+            transition: transform 0.4s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 12px;
+            box-shadow: 0 0 24px rgba(0, 0, 0, 0.5);
+        }
+
+        .lightbox .close {
+            position: absolute;
+            top: 24px;
+            right: 24px;
+            color: #fff;
+            font-size: 48px;
+            font-weight: 300;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .lightbox .close:hover {
+            color: #3b82f6;
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(90deg, #1e3a8a, #3b82f6);
+            color: #fff;
+            padding: 80px 24px;
+            text-align: center;
+        }
+
+        .footer .container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .footer h3 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 24px;
+        }
+
+        .footer p {
+            font-size: 16px;
+            font-weight: 400;
+            margin-bottom: 24px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.7;
+            padding: 12px;
+        }
+
+        .footer .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            margin-bottom: 24px;
+        }
+
+        .footer .social-links a {
+            color: #fff;
+            font-size: 24px;
+            text-decoration: none;
+            transition: color 0.3s, transform 0.3s;
+        }
+
+        .footer .social-links a:hover {
+            color: #dbeafe;
+            transform: translateY(-3px);
+        }
+
+        .footer .contact-info {
+            font-size: 15px;
+            font-weight: 400;
+        }
+
+        /* Animations */
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Enhanced Responsive Design */
+        @media (max-width: 1024px) {
+            .categories-grid, .orphanage-grid, .gallery-grid {
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .hero p {
+                font-size: 18px;
+                padding: 12px;
+            }
+
+            .navbar .container {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .navbar .nav-links {
+                flex-direction: column;
+                gap: 16px;
+                margin-top: 20px;
+            }
+
+            .dropdown-content {
+                position: static;
+                box-shadow: none;
+                background-color: #1e40af;
+            }
+
+            .gallery-item img {
+                height: 180px;
+            }
+
+            .dashboard-card {
+                width: 100%;
+                max-width: 400px;
+            }
+
+            .dashboard-container, .about {
+                padding: 60px 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero p {
+                font-size: 16px;
+                padding: 10px;
+            }
+
+            .dashboard-title, .categories h2, .orphanages h2, .gallery h2, .about h2 {
+                font-size: 32px;
+            }
+
+            .dashboard-card, .category-card, .orphanage-card {
+                padding: 24px;
+            }
+
+            .navbar .logo {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="#" class="logo">Orphan Aid - Orphanage Portal</a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="/myapp/viewmembers/">Members</a></li>
+                <li><a href="/myapp/viewcategories/">Categories</a></li>
+                <li><a href="/myapp/orphanage_view_request/">Requests</a></li>
+                <li class="dropdown">
+                    <a href="#">Account</a>
+                    <div class="dropdown-content">
+                        <a href="/myapp/changepassword_get/">Change Password</a>
+                        <a href="/myapp/logout_get/">Log Out</a>
+                        <a href="/myapp/viewprofile/">View Profile</a>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="slideshow">
+            <div class="slide" style="background-image: url('https://wallpapercave.com/wp/wp3096505.jpg');"></div>
+            <div class="slide" style="background-image: url('https://wallpapercave.com/wp/wp3096528.jpg');"></div>
+            <div class="slide" style="background-image: url('https://cdn.vanguardngr.com/wp-content/uploads/2023/05/image-123.png');"></div>
+            <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1593113598332-3966f7af4785');"></div>
+        </div>
+        <div class="overlay"></div>
+        <div class="content">
+            <h1 class="slide-text" data-slide="0">Welcome to OrphanAid!</h1>
+            <p class="slide-text" data-slide="0">Your generosity transforms the lives of orphaned children. Explore your dashboard to manage donations and make a lasting impact.</p>
+            <h1 class="slide-text" data-slide="1">Empower Their Future</h1>
+            <p class="slide-text" data-slide="1">Support education, healthcare, and nutrition to build strong foundations for children in need.</p>
+            <h1 class="slide-text" data-slide="2">Join Our Mission</h1>
+            <p class="slide-text" data-slide="2">Together, we provide stability, skills, and hope, creating brighter futures for orphaned children.</p>
+            <h1 class="slide-text" data-slide="3">Make a Difference</h1>
+            <p class="slide-text" data-slide="3">Your contributions provide essential resources, fostering a nurturing environment for growth.</p>
+            <a href="#dashboard" class="btn">View Dashboard</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <h2>About OrphanAid</h2>
+        <p>OrphanAid is dedicated to transforming the lives of orphaned children by connecting compassionate donors with trusted orphanages. Our mission is to provide essential resources, including food, clothing, education, and healthcare, to ensure every child has the opportunity to thrive.</p>
+        <p>Founded with a vision of hope, OrphanAid collaborates with partner orphanages to create nurturing environments where children can grow, learn, and dream. Our platform streamlines donation processes, allowing orphanages to focus on what matters most—caring for their children. We prioritize transparency, ensuring donors can track the impact of their contributions.</p>
+        <p>At OrphanAid, we believe in the power of community. By fostering partnerships between donors, orphanages, and local organizations, we build a network of support that empowers children to overcome challenges and achieve their potential. Our innovative dashboard provides orphanages with tools to manage donations, track inventory, and communicate effectively with stakeholders.</p>
+        <p>Join us in our journey to make a meaningful difference. Whether through donations, volunteering, or spreading awareness, every action counts in creating a brighter future for orphaned children worldwide.</p>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section id="dashboard" class="dashboard-container">
+        <h2 class="dashboard-title">Orphanage Dashboard</h2>
+        <p class="welcome-message">Welcome, [Orphanage Name]! The OrphanAid Orphanage Dashboard empowers you to manage your operations with ease and transparency. From handling donation requests to tracking inventory and communicating with administrators, this intuitive interface streamlines your tasks. Use the modules below to access key functionalities, ensuring efficient management and fostering trust with your donors.</p>
+        <div class="card-container">
+            <div class="dashboard-card">
+                <i class="fas fa-user-circle"></i>
+                <h4>View Profile</h4>
+                <p>Access and update your orphanage’s profile, including contact details, address, and mission statement to build trust with donors.</p>
+                <a href="/myapp/viewprofile/" class="btn">Go to Profile</a>
+            </div>
+            <div class="dashboard-card">
+                <i class="fas fa-plus-circle"></i>
+                <h4>Add Needed Categories</h4>
+                <p>Create donation categories like food, clothing, or educational supplies to reflect your orphanage’s current needs.</p>
+                <a href="/myapp/categoriesget/" class="btn">Add Categories</a>
+            </div>
+            <div class="dashboard-card">
+                <i class="fas fa-list-check"></i>
+                <h4>View Needed Categories</h4>
+                <p>Review and edit donation categories to ensure they align with your orphanage’s requirements.</p>
+                <a href="/myapp/viewcategories/" class="btn">View Categories</a>
+            </div>
+            <div class="dashboard-card">
+                <i class="fas fa-user-plus"></i>
+                <h4>Add Members</h4>
+                <p>Add staff or children to your orphanage’s records to maintain an organized database.</p>
+                <a href="/myapp/addmembersget/" class="btn">Add Members</a>
+            </div>
+            <div class="dashboard-card">
+                <i class="fas fa-users"></i>
+                <h4>View Members</h4>
+                <p>Manage profiles of staff and children to keep your member database up-to-date.</p>
+                <a href="/myapp/viewmembers/" class="btn">View Members</a>
+            </div>
+            <div class="dashboard-card">
+                <i class="fas fa-envelope"></i>
+                <h4>Donor Requests</h4>
+                <p>Review and approve or reject donation requests based on your orphanage’s needs.</p>
+                <a href="/myapp/orphanage_view_request/" class="btn">View Requests</a>
+            </div>
+            <div class="dashboard-card">
+                <i class="fas fa-check-circle"></i>
+                <h4>Approved Requests</h4>
+                <p>Track approved donation requests, including donor details and donated items.</p>
+                <a href="/myapp/approved_request_get/" class="btn">View Approved</a>
+            </div>
+            <div class="dashboard-card">
+                <i class="fas fa-times-circle"></i>
+                <h4>Rejected Requests</h4>
+                <p>Review rejected donation requests for accurate record-keeping and transparency.</p>
+                <a href="/myapp/rejected_request_get/" class="btn">View Rejected</a>
+            </div>
+{#            <div class="dashboard-card">#}
+{#                <i class="fas fa-box"></i>#}
+{#                <h4>Donating Items</h4>#}
+{#                <p>Track donated items by type to ensure efficient inventory management.</p>#}
+{#                <a href="/myapp/orphanage/donating-items/" class="btn">View Items</a>#}
+{#            </div>#}
+{#            <div class="dashboard-card">#}
+{#                <i class="fas fa-file-alt"></i>#}
+{#                <h4>Reports</h4>#}
+{#                <p>Generate detailed donation reports for audits, planning, or stakeholder updates.</p>#}
+{#                <a href="/myapp/orphanage/reports/" class="btn">View Reports</a>#}
+{#            </div>#}
+            <div class="dashboard-card">
+                <i class="fas fa-exclamation-triangle"></i>
+                <h4>Complaints</h4>
+                <p>Submit and manage complaints to resolve system issues or donor disputes.</p>
+                <a href="/myapp/orphanage_complaint/" class="btn">Manage Complaints</a>
+            </div>
+            <div class="dashboard-card">
+                <i class="fas fa-reply"></i>
+                <h4>Reply</h4>
+                <p>View replies from administrators to address concerns quickly.</p>
+                <a href="/myapp/orphanage_view_reply/" class="btn">View Replies</a>
+            </div>
+            <div class="dashboard-card">
+                <i class="fas fa-comment"></i>
+                <h4>Feedback</h4>
+                <p>Share feedback to improve the OrphanAid system and user experience.</p>
+                <a href="/myapp/orphanage_send_feedback_get/" class="btn">Send Feedback</a>
+            </div>
+            <div class="dashboard-card">
+                <i class="fas fa-lock"></i>
+                <h4>Change Password</h4>
+                <p>Update your login credentials to ensure secure access to the system.</p>
+                <a href="/myapp/changepassword_get/" class="btn">Change Password</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories" id="categories">
+        <h2>View Donation Categories</h2>
+        <div class="categories-grid">
+            <div class="category-card">
+                <img src="https://images6.alphacoders.com/368/368809.jpg" alt="Food">
+                <h3>Food</h3>
+                <p>Nutritious meals, including fresh fruits, vegetables, grains, and proteins, support the physical and mental development of children, ensuring no child goes hungry.</p>
+            </div>
+            <div class="category-card">
+                <img src="https://c1.peakpx.com/wallpaper/573/909/315/store-clothes-clothing-line-fashion-wallpaper.jpg" alt="Clothing">
+                <h3>Clothing</h3>
+                <p>Seasonal outfits, school uniforms, and footwear keep children comfortable and confident, meeting the diverse needs of growing children.</p>
+            </div>
+            <div class="category-card">
+                <img src="https://wallpaperaccess.com/full/1621379.jpg" alt="Medicines">
+                <h3>Medicines</h3>
+                <p>Essential medical supplies, including medications and first-aid kits, are critical for maintaining the health of children and preventing illnesses.</p>
+            </div>
+            <div class="category-card">
+                <img src="https://tse2.mm.bing.net/th/id/OIP.VbXG3chaRfNs_Fh3ZQQjHgHaE7?pid=Api&P=0&h=180" alt="Utilities">
+                <h3>Utilities</h3>
+                <p>Hygiene products and school supplies, like soap and notebooks, create a clean and educational environment for daily life.</p>
+            </div>
+            <div class="category-card">
+                <img src="https://static.vecteezy.com/system/resources/previews/030/680/149/large_2x/toys-high-quality-4k-ultra-hd-hdr-free-photo.jpg" alt="Toys">
+                <h3>Toys</h3>
+                <p>Toys and recreational items foster creativity and joy, providing children with opportunities for play and emotional development.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Orphanages Section -->
+    <section class="orphanages" id="orphanages">
+        <h2>View Our Partner Orphanages</h2>
+        <div class="orphanage-grid">
+            <div class="orphanage-card">
+                <img src="https://cdnassets.hw.net/ed/93/bbb91d0142bb907df8ae4620f824/orphanage-after.jpg" alt="Orphanage 1">
+                <h3>Youngboys Orphanage</h3>
+                <p>Located in the heart of the city, Youngboys Orphanage is home to 50 children aged 3-18. We focus on holistic development, offering academic education, extracurricular activities, and emotional support to build brighter futures.</p>
+            </div>
+            <div class="orphanage-card">
+                <img src="https://www.wboy.com/wp-content/uploads/sites/43/2022/08/Picture2.png?w=900" alt="Orphanage 2">
+                <h3>Hope Haven</h3>
+                <p>Hope Haven provides a safe environment for 30 children. With dedicated staff, we ensure access to healthcare, counseling, and vocational training to empower children.</p>
+            </div>
+            <div class="orphanage-card">
+                <img src="https://media.istockphoto.com/id/1420972048/photo/foundling-museum-in-bloomsbury-london.jpg?s=612x612&w=0&k=20&c=kEAsFm6xGbuLcCXy0Hi0V1n8sh-APreiVtSXyot1SNc=" alt="Orphanage 3">
+                <h3>Bright Future Home</h3>
+                <p>Bright Future Home supports 40 children with a focus on education and skill-building through tutoring, art programs, and life skills workshops.</p>
+            </div>
+            <div class="orphanage-card">
+                <img src="https://c8.alamy.com/comp/EWTW6J/silverlands-orphanage-chertsey-surrey-uk-EWTW6J.jpg" alt="Orphanage 4">
+                <h3>Starlight Sanctuary</h3>
+                <p>Starlight Sanctuary nurtures 35 children with personalized care, offering academic support, recreational activities, and a warm, family-like environment to foster growth.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Photo Gallery Section -->
+    <section class="gallery" id="gallery">
+        <h2>Impact Gallery</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="https://mir-s3-cdn-cf.behance.net/project_modules/1400/12e41469370391.5b7eaa7f6728a.jpg" alt="Impact 1">
+            </div>
+            <div class="gallery-item">
+                <img src="https://4.bp.blogspot.com/-fWhyJJMiQ8w/WlIQvWSElUI/AAAAAAAABgY/N7l5I6gfOUk_8X8ANmY6yfwIHLqwxYkRQCLcBGAs/s1600/img_0124.jpg" alt="Impact 2">
+            </div>
+            <div class="gallery-item">
+                <img src="https://tse2.mm.bing.net/th/id/OIP.fZQqTnu0VMwkvhh2OsrT8QHaE8?pid=Api&P=0&h=180" alt="Impact 3">
+            </div>
+            <div class="gallery-item">
+                <img src="https://c8.alamy.com/comp/BEX4AK/romanian-orphans-with-carers-BEX4AK.jpg" alt="Impact 4">
+            </div>
+            <div class="gallery-item">
+                <img src="https://i.ytimg.com/vi/RjJqxlvtUdY/maxresdefault.jpg" alt="Impact 5">
+            </div>
+            <div class="gallery-item">
+                <img src="https://tse3.mm.bing.net/th/id/OIP.4bqLwccfR88jt9EEZxVSrQHaEg?pid=Api&P=0&h=180" alt="Impact 6">
+            </div>
+            <div class="gallery-item">
+                <img src="https://i.ytimg.com/vi/09kixysQN5c/maxresdefault.jpg" alt="Impact 7">
+            </div>
+            <div class="gallery-item">
+                <img src="https://png.pngtree.com/background/20220730/original/pngtree-donating-to-orphanage-flat-color-vector-illustration-picture-image_1879734.jpg" alt="Impact 8">
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div class="lightbox">
+        <span class="close">&times;</span>
+        <img src="" alt="Lightbox Image">
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <h3>Orphan Aid Donor Portal</h3>
+            <p>Thank you for supporting orphaned children. Your contributions provide essential resources and foster community involvement for a brighter future.</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+            <div class="contact-info">
+                <p>Contact us: donor@orphanaid.org | +1 (123) 456-7890</p>
+                <p>Address: 123 Charity Lane, Hope City, HC 12345</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        $(document).ready(function() {
+            // Scroll animation for cards and gallery items
+            function checkScroll() {
+                $('.category-card, .orphanage-card, .gallery-item').each(function() {
+                    var elementTop = $(this).offset().top;
+                    var windowBottom = $(window).scrollTop() + $(window).height();
+                    if (windowBottom > elementTop + 100) {
+                        $(this).addClass('visible');
+                    }
+                });
+            }
+
+            // Initial check
+            checkScroll();
+
+            // Check on scroll
+            $(window).on('scroll', checkScroll);
+
+            // Smooth scroll for nav links
+            $('a[href*="#"]').on('click', function(e) {
+                e.preventDefault();
+                $('html, body').animate({
+                    scrollTop: $($(this).attr('href')).offset().top - 80
+                }, 800);
+            });
+
+            // Slideshow functionality
+            let currentSlide = 0;
+            const slides = $('.hero .slide');
+            const slideTexts = $('.hero .slide-text');
+
+            function showSlide(index) {
+                slides.removeClass('active').eq(index).addClass('active');
+                slideTexts.hide().filter(`[data-slide="${index}"]`).fadeIn(600);
+            }
+
+            showSlide(currentSlide);
+
+            setInterval(function() {
+                currentSlide = (currentSlide + 1) % slides.length;
+                showSlide(currentSlide);
+            }, 6000);
+
+            // Lightbox functionality
+            $('.gallery-item').on('click', function() {
+                var imgSrc = $(this).find('img').attr('src');
+                $('.lightbox img').attr('src', imgSrc);
+                $('.lightbox').fadeIn(300);
+            });
+
+            $('.lightbox .close').on('click', function() {
+                $('.lightbox').fadeOut(300);
+            });
+
+            $('.lightbox').on('click', function(e) {
+                if (e.target === this) {
+                    $('.lightbox').fadeOut(300);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

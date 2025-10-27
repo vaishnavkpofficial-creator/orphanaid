@@ -1,0 +1,237 @@
+{##}
+{##}
+{##}
+{#{% extends "admin/index.html" %}#}
+{#{% block body %}#}
+{#  <!-- Main Content -->#}
+{#  <div class="main-content">#}
+{#    <div class="card">#}
+{#      <h4>View Orphanages</h4>#}
+{#      {% if messages %}#}
+{#      <div>#}
+{#        {% for message in messages %}#}
+{#        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">#}
+{#          {{ message }}#}
+{#          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>#}
+{#        </div>#}
+{#        {% endfor %}#}
+{#      </div>#}
+{#      {% endif %}#}
+{#      <div class="table-responsive">#}
+{#        <table id="orphanageTable" class="table table-bordered table-striped">#}
+{#          <thead>#}
+{#            <tr>#}
+{#              <th>#</th>#}
+{#              <th>Name</th>#}
+{#                              <th>RegNo</th>#}
+{#                                              <th>Address</th>#}
+{##}
+{##}
+{#              <th>Estd</th>#}
+{##}
+{#              <th>Contacts#}
+{#              </th>#}
+{#              <th>Action#}
+{#              </th>#}
+{#            </tr>#}
+{#          </thead>#}
+{#          <tbody>#}
+{#            {% for i in data %}#}
+{#            <tr>#}
+{#              <td>{{ forloop.counter }}</td>#}
+{#              <td>{{ i.orphanagename }}</td>#}
+{#                 <td>{{ i.regitation_num }}</td>#}
+{#                 <td>{{ i.place }}#}
+{#                  {{ i.post }}#}
+{#                  {{ i.pin }}#}
+{#                  {{ i.district }}#}
+{#                  {{ i.state }}</td>#}
+{#              <td>{{ i.established_year }}</td>#}
+{#              <td>{{ i.email }}#}
+{#              {{ i.contactno }}</td>#}
+{##}
+{##}
+{#              <td class="text-center">#}
+{#                <a href="/myapp/editorphanage/{{ i.id }}" class="text-warning" title="Edit">#}
+{#                  <i class="bi bi-pencil-square fs-5"></i>#}
+{#                </a>#}
+{##}
+{##}
+{#                <a href="/myapp/deleteorphange/{{ i.id }}" class="text-danger" title="Delete" onclick="return confirm('Are you sure you want to delete this orphanage?')">#}
+{#                  <i class="bi bi-trash-fill fs-5"></i>#}
+{#                </a>#}
+{#              </td>#}
+{#            </tr>#}
+{#            {% endfor %}#}
+{#          </tbody>#}
+{#        </table>#}
+{#      </div>#}
+{#    </div>#}
+{#  </div>#}
+{##}
+{##}
+{#     <script>#}
+{#    $(document).ready(function () {#}
+{#      $("#orphanageTable").DataTable({#}
+{#        language: {#}
+{#          search: "",#}
+{#          searchPlaceholder: "Search orphanages...",#}
+{#        },#}
+{#        pageLength: 10,#}
+{#        lengthMenu: [5, 10, 25, 50],#}
+{#        order: [[0, "asc"]]#}
+{#      });#}
+{#    });#}
+{#  </script>#}
+{##}
+{#{% endblock %}#}
+
+{% extends "admin/index.html" %}
+{% block body %}
+<!-- Main Content -->
+<div class="main-content p-4">
+  <div class="card shadow-lg border-0 rounded-3">
+    <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center rounded-top">
+      <h4 class="mb-0"><i class="bi bi-building me-2"></i> Orphanages</h4>
+      <a href="/myapp/addorphanage" class="btn btn-light btn-sm">
+        <i class="bi bi-plus-circle me-1"></i> Add New
+      </a>
+    </div>
+
+    <div class="card-body">
+      {% if messages %}
+      <div>
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+          {{ message }}
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      <!-- Top controls -->
+      <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap">
+        <!-- Show entries -->
+        <div class="d-flex align-items-center mb-2">
+          <label class="me-2 mb-0">Show</label>
+          <select id="entriesSelect" class="form-select form-select-sm" style="width: 80px;">
+            <option value="5">5</option>
+            <option value="10" selected>10</option>
+            <option value="25">25</option>
+            <option value="50">50</option>
+          </select>
+          <label class="ms-2 mb-0">entries</label>
+        </div>
+
+        <!-- Search bar -->
+        <div class="input-group mb-2" style="width: 300px;">
+          <span class="input-group-text bg-light"><i class="bi bi-search"></i></span>
+          <input type="text" id="tableSearch" class="form-control" placeholder="Search orphanages...">
+        </div>
+      </div>
+
+      <!-- Table -->
+      <table id="orphanageTable" class="table table-striped table-hover align-middle">
+        <thead class="table-primary">
+          <tr>
+            <th style="width: 5%;">#</th>
+            <th style="width: 18%;">Name</th>
+            <th style="width: 12%;">Reg No</th>
+            <th style="width: 25%;">Address</th>
+            <th style="width: 10%;">Estd</th>
+            <th style="width: 20%;">Contacts</th>
+            <th style="width: 10%;" class="text-center">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for i in data %}
+          <tr>
+            <td><span class="badge bg-secondary">{{ forloop.counter }}</span></td>
+            <td class="fw-semibold">{{ i.orphanagename }}</td>
+            <td>{{ i.regitation_num }}</td>
+            <td>
+              <small class="text-muted">
+                {{ i.place }}, {{ i.post }} - {{ i.pin }} <br>
+                {{ i.district }}, {{ i.state }}
+              </small>
+            </td>
+            <td><span class="badge bg-info">{{ i.established_year }}</span></td>
+            <td>
+              <i class="bi bi-envelope me-1 text-primary"></i> {{ i.email }} <br>
+              <i class="bi bi-telephone me-1 text-success"></i> {{ i.contactno }}
+            </td>
+            <td class="text-center">
+              <a href="/myapp/editorphanage/{{ i.id }}" class="btn btn-sm btn-outline-warning me-1" title="Edit">
+                <i class="bi bi-pencil-square"></i>
+              </a>
+              <a href="/myapp/deleteorphange/{{ i.id }}" class="btn btn-sm btn-outline-danger" title="Delete"
+                onclick="return confirm('Are you sure you want to delete this orphanage?')">
+                <i class="bi bi-trash-fill"></i>
+              </a>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+      <!-- Pagination -->
+      <div class="d-flex justify-content-between align-items-center mt-3 flex-wrap">
+        <div id="tableInfo" class="small text-muted"></div>
+        <div id="paginationControls"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  $(document).ready(function () {
+    var table = $("#orphanageTable").DataTable({
+      dom: "t", // hide default controls, we'll use custom ones
+      order: [[0, "asc"]],
+      pageLength: 10
+    });
+
+    // Custom search
+    $("#tableSearch").on("keyup", function () {
+      table.search(this.value).draw();
+    });
+
+    // Custom show entries
+    $("#entriesSelect").on("change", function () {
+      var val = parseInt($(this).val());
+      table.page.len(val).draw();
+    });
+
+    // Pagination + info
+    function updateTableInfo() {
+      var info = table.page.info();
+      $("#tableInfo").text(
+        `Showing ${info.start + 1} to ${info.end} of ${info.recordsDisplay} entries`
+      );
+
+      var pagination = "";
+      for (var i = 0; i < info.pages; i++) {
+        pagination +=
+          `<button class="btn btn-sm ${i === info.page ? 'btn-primary' : 'btn-outline-primary'} me-1 page-btn" data-page="${i}">${i + 1}</button>`;
+      }
+      $("#paginationControls").html(pagination);
+    }
+
+    // Handle pagination clicks
+    $(document).on("click", ".page-btn", function () {
+      var page = $(this).data("page");
+      table.page(page).draw("page");
+      updateTableInfo();
+    });
+
+    // Initial load
+    updateTableInfo();
+
+    table.on("draw", function () {
+      updateTableInfo();
+    });
+  });
+</script>
+{% endblock %}
+

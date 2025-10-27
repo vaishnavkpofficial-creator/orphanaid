@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login | ORPHANAID</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: url('https://www.elegantthemes.com/blog/wp-content/uploads/2013/09/bg-9-full.jpg') no-repeat center center fixed;
+      background-size: cover;
+      font-family: Arial, sans-serif;
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .login-container {
+      background: rgba(255, 255, 255, 0.12);
+      padding: 40px 35px;
+      border-radius: 15px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.37);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      width: 380px;
+      text-align: center;
+      color: #fff;
+      position: relative;
+    }
+
+    .login-container h1 {
+      font-family: Papyrus, sans-serif;
+      color: orangered;
+      font-weight: bold;
+      margin-bottom: 25px;
+    }
+
+    .form-label {
+      font-weight: bold;
+      color: black;
+      text-align: left;
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .form-control {
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.25);
+      border: none;
+      color: #fff;
+      padding: 10px 12px;
+      outline: none;
+    }
+
+    .form-control::placeholder {
+      color: black;
+    }
+
+    .btn-login {
+      background-color: rgba(76, 175, 80, 0.85);
+      color: black;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      width: 100%;
+      font-size: 16px;
+      font-weight: bold;
+      transition: 0.3s ease;
+      margin-top: 10px;
+    }
+
+    .btn-login:hover {
+      background-color: rgba(69, 160, 73, 0.95);
+    }
+
+    .extra-links {
+      margin-top: 15px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+    }
+
+    .extra-links a {
+      color: blue;
+      text-decoration: none;
+    }
+
+    .extra-links a:hover {
+      text-decoration: underline;
+    }
+
+    .messages-container {
+      position: absolute;
+      top: -80px;
+      left: 0;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+
+<div class="login-container">
+
+  <!-- Django Messages -->
+  <div class="messages-container">
+    {% if messages %}
+      {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+          {{ message }}
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+      {% endfor %}
+    {% endif %}
+  </div>
+
+  <h1>ORPHANAID</h1>
+
+  <form action="/myapp/loginpost/" method="post">
+    {% csrf_token %}
+
+    <div class="mb-3">
+      <label class="form-label">Username</label>
+      <input type="text" class="form-control" name="username" placeholder="Enter username">
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Password</label>
+      <input type="password" class="form-control" name="password" placeholder="Enter password">
+    </div>
+
+    <button type="submit" class="btn-login">Login</button>
+
+    <div class="extra-links">
+      <a href="/myapp/forgottpassword/">Forgot Password?</a>
+      <a href="/myapp/donor_registration/">Donor Signup</a>
+    </div>
+  </form>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

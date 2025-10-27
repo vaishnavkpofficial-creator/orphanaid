@@ -1,0 +1,110 @@
+{% extends "admin/index.html" %}
+{% block body %}
+
+<div class="main-content">
+  <div class="card p-4 shadow-lg rounded-4">
+    <h4 class="text-center mb-4">Orphanage Registration</h4>
+    <form action="/myapp/editorphanage_post/" method="post" enctype="multipart/form-data">
+      <input type="hidden" name="id" value="{{ data.id }}">
+      {% csrf_token %}
+      <div class="row g-3">
+
+        <!-- Orphanage Name -->
+        <div class="col-md-6">
+          <label class="form-label">Orphanage Name</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-house-heart"></i></span>
+            <input type="text" class="form-control" name="orphanage_name" value="{{ data.orphanagename }}" required>
+          </div>
+        </div>
+
+        <!-- Established Year -->
+        <div class="col-md-6">
+          <label class="form-label">Established Year</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-calendar-check"></i></span>
+            <input type="text" class="form-control" name="established_year" value="{{ data.established_year }}" required>
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div class="col-md-6">
+          <label class="form-label">Email</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-envelope-at"></i></span>
+            <input type="email" class="form-control" name="email" value="{{ data.email }}" required>
+          </div>
+        </div>
+
+        <!-- Contact Number -->
+        <div class="col-md-6">
+          <label class="form-label">Contact Number</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-telephone"></i></span>
+            <input type="tel" class="form-control" name="contact_number" value="{{ data.contactno }}" pattern="[0-9]{10}" required>
+          </div>
+        </div>
+
+        <!-- Registration Number -->
+        <div class="col-md-6">
+          <label class="form-label">Registration Number</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-card-list"></i></span>
+            <input type="text" class="form-control" name="registration_number" value="{{ data.regitation_num }}" required>
+          </div>
+        </div>
+
+        <!-- Place -->
+        <div class="col-md-6">
+          <label class="form-label">Place</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-geo-alt"></i></span>
+            <input type="text" class="form-control" name="place" value="{{ data.place }}" required>
+          </div>
+        </div>
+
+        <!-- Post -->
+        <div class="col-md-6">
+          <label class="form-label">Post</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-mailbox"></i></span>
+            <input type="text" class="form-control" name="post" value="{{ data.post }}" required>
+          </div>
+        </div>
+
+        <!-- Pin -->
+        <div class="col-md-6">
+          <label class="form-label">Pin</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-123"></i></span>
+            <input type="text" class="form-control" name="pin" value="{{ data.pin }}" pattern="[0-9]{6}" required>
+          </div>
+        </div>
+
+        <!-- District -->
+        <div class="col-md-6">
+          <label class="form-label">District</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-building"></i></span>
+            <input type="text" class="form-control" name="district" value="{{ data.district }}" required>
+          </div>
+        </div>
+
+        <!-- State -->
+        <div class="col-md-6">
+          <label class="form-label">State</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-map"></i></span>
+            <input type="text" class="form-control" name="state" value="{{ data.state }}" required>
+          </div>
+        </div>
+
+      </div>
+      <button type="submit" class="btn btn-primary w-100 mt-3">
+        <i class="bi bi-check-circle"></i> Submit
+      </button>
+    </form>
+  </div>
+</div>
+
+{% endblock %}

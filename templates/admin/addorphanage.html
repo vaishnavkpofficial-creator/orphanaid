@@ -1,0 +1,190 @@
+{% extends "admin/index.html" %}
+{% block body %}
+  <!-- Main Content -->
+  <div class="main-content p-4">
+    <div class="card shadow-lg border-0 rounded-3">
+      <div class="card-header bg-primary text-white rounded-top d-flex align-items-center">
+        <i class="bi bi-building me-2"></i>
+        <h4 class="mb-0">Orphanage Registration</h4>
+      </div>
+      <div class="card-body">
+
+        {% if messages %}
+        <div>
+          {% for message in messages %}
+          <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+          {% endfor %}
+        </div>
+        {% endif %}
+
+        <form id="orphanage-form" action="/myapp/addorphanage_post/" method="post" enctype="multipart/form-data">
+          {% csrf_token %}
+          <div class="row g-3">
+            
+            <!-- Orphanage Name -->
+            <div class="col-md-6">
+              <label class="form-label">Orphanage Name</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-house-door"></i></span>
+                <input type="text" class="form-control" name="orphanage_name" placeholder="Enter orphanage name" required>
+              </div>
+              <div class="text-danger small d-none" id="orphanage-name-error">Please enter a valid orphanage name.</div>
+            </div>
+
+            <!-- Established Year -->
+            <div class="col-md-6">
+              <label class="form-label">Established Year</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-calendar"></i></span>
+                <input type="text" class="form-control" name="established_year" placeholder="Enter year (e.g., 2000)" pattern="\d{4}" required>
+              </div>
+              <div class="text-danger small d-none" id="established-year-error">Please enter a valid 4-digit year.</div>
+            </div>
+
+            <!-- Email -->
+            <div class="col-md-6">
+              <label class="form-label">Email</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                <input type="email" class="form-control" name="email" placeholder="Enter email address" required>
+              </div>
+              <div class="text-danger small d-none" id="email-error">Please enter a valid email address.</div>
+            </div>
+
+            <!-- Phone -->
+            <div class="col-md-6">
+              <label class="form-label">Contact Number</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-telephone"></i></span>
+                <input type="tel" class="form-control" name="contact_number" placeholder="Enter 10-digit phone number" pattern="[0-9]{10}" required>
+              </div>
+              <div class="text-danger small d-none" id="contact-number-error">Please enter a valid 10-digit phone number.</div>
+            </div>
+
+            <!-- Registration Number -->
+            <div class="col-md-6">
+              <label class="form-label">Registration Number</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-card-text"></i></span>
+                <input type="text" class="form-control" name="registration_number" placeholder="Enter registration number" required>
+              </div>
+              <div class="text-danger small d-none" id="registration-number-error">Please enter a valid registration number.</div>
+            </div>
+
+            <!-- Place -->
+            <div class="col-md-6">
+              <label class="form-label">Place</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-geo-alt"></i></span>
+                <input type="text" class="form-control" name="place" placeholder="Enter place" required>
+              </div>
+              <div class="text-danger small d-none" id="place-error">Please enter a valid place.</div>
+            </div>
+
+            <!-- Post -->
+            <div class="col-md-6">
+              <label class="form-label">Post</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-mailbox"></i></span>
+                <input type="text" class="form-control" name="post" placeholder="Enter post" required>
+              </div>
+              <div class="text-danger small d-none" id="post-error">Please enter a valid post.</div>
+            </div>
+
+            <!-- PIN -->
+            <div class="col-md-6">
+              <label class="form-label">PIN</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-hash"></i></span>
+                <input type="text" class="form-control" name="pin" placeholder="Enter 6-digit PIN" pattern="[0-9]{6}" required>
+              </div>
+              <div class="text-danger small d-none" id="pin-error">Please enter a valid 6-digit PIN.</div>
+            </div>
+
+            <!-- District -->
+            <div class="col-md-6">
+              <label class="form-label">District</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-map"></i></span>
+                <input type="text" class="form-control" name="district" placeholder="Enter district" required>
+              </div>
+              <div class="text-danger small d-none" id="district-error">Please enter a valid district.</div>
+            </div>
+
+            <!-- State -->
+            <div class="col-md-6">
+              <label class="form-label">State</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-flag"></i></span>
+                <input type="text" class="form-control" name="state" placeholder="Enter state" required>
+              </div>
+              <div class="text-danger small d-none" id="state-error">Please enter a valid state.</div>
+            </div>
+
+          </div>
+
+          <!-- Submit -->
+          <div class="mt-4 text-end">
+            <button type="submit" class="btn btn-primary">
+              <i class="bi bi-save me-1"></i> Submit
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap + Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    const form = document.getElementById('orphanage-form');
+    const inputs = {
+      'orphanage_name': document.querySelector('input[name="orphanage_name"]'),
+      'established_year': document.querySelector('input[name="established_year"]'),
+      'email': document.querySelector('input[name="email"]'),
+      'contact_number': document.querySelector('input[name="contact_number"]'),
+      'registration_number': document.querySelector('input[name="registration_number"]'),
+      'place': document.querySelector('input[name="place"]'),
+      'post': document.querySelector('input[name="post"]'),
+      'pin': document.querySelector('input[name="pin"]'),
+      'district': document.querySelector('input[name="district"]'),
+      'state': document.querySelector('input[name="state"]')
+    };
+    const errors = {
+      'orphanage_name': document.getElementById('orphanage-name-error'),
+      'established_year': document.getElementById('established-year-error'),
+      'email': document.getElementById('email-error'),
+      'contact_number': document.getElementById('contact-number-error'),
+      'registration_number': document.getElementById('registration-number-error'),
+      'place': document.getElementById('place-error'),
+      'post': document.getElementById('post-error'),
+      'pin': document.getElementById('pin-error'),
+      'district': document.getElementById('district-error'),
+      'state': document.getElementById('state-error')
+    };
+
+    form.addEventListener('submit', (e) => {
+      let isValid = true;
+      Object.values(errors).forEach(error => error.classList.add('d-none'));
+
+      if (!inputs.orphanage_name.value.trim()) { errors.orphanage_name.classList.remove('d-none'); isValid = false; }
+      if (!/^\d{4}$/.test(inputs.established_year.value.trim())) { errors.established_year.classList.remove('d-none'); isValid = false; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(inputs.email.value.trim())) { errors.email.classList.remove('d-none'); isValid = false; }
+      if (!/^\d{10}$/.test(inputs.contact_number.value.trim())) { errors.contact_number.classList.remove('d-none'); isValid = false; }
+      if (!inputs.registration_number.value.trim()) { errors.registration_number.classList.remove('d-none'); isValid = false; }
+      if (!inputs.place.value.trim()) { errors.place.classList.remove('d-none'); isValid = false; }
+      if (!inputs.post.value.trim()) { errors.post.classList.remove('d-none'); isValid = false; }
+      if (!/^\d{6}$/.test(inputs.pin.value.trim())) { errors.pin.classList.remove('d-none'); isValid = false; }
+      if (!inputs.district.value.trim()) { errors.district.classList.remove('d-none'); isValid = false; }
+      if (!inputs.state.value.trim()) { errors.state.classList.remove('d-none'); isValid = false; }
+
+      if (!isValid) e.preventDefault();
+    });
+  </script>
+
+{% endblock %}

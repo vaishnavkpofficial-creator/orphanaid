@@ -1,0 +1,103 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Admin Dashboard - OrphanAid</title>
+
+  <link href="/static/assets/img/favicon.png" rel="icon">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link href="/static/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/static/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="/static/assets/css/main.css" rel="stylesheet">
+
+
+      <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+  <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+
+  <style>
+    body {
+      background-image: url('/static/assets/img/orphanage.png.webp');
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      background-position: center;
+      color: #000;
+    }
+    section {
+      background-color: rgba(255, 255, 255, 0.95);
+      padding: 20px;
+      border-radius: 10px;
+    }
+    header.header {
+      background-color: rgba(0, 0, 0, 0.85);
+      color: white;
+    }
+    header .sitename {
+      color: #fff;
+      font-weight: bold;
+    }
+    .navmenu ul {
+      display: flex;
+      gap: 20px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .navmenu ul li a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .navmenu ul li a:hover,
+
+  </style>
+</head>
+
+<body class="admin-page">
+  <header class="header d-flex align-items-center fixed-top py-2">
+    <div class="container-fluid d-flex align-items-center justify-content-between">
+      <a href="#" class="logo d-flex align-items-center">
+        <h1 class="sitename">OrphanAid Admin</h1>
+      </a>
+      <nav class="navmenu">
+        <ul>
+          <li><a href="/myapp/adminhome/" class="active">Dashboard</a></li>
+          <li><a href="/myapp/vieworphanages/">Manage Orphanages</a></li>
+          <li><a href="/myapp/view_donors/">Donor Requests</a></li>
+          <li><a href="/myapp/view_reports/">Reports</a></li>
+          <li><a href="/myapp/admin_view_feedback/">Feedback</a></li>
+          <li><a href="/myapp/admin_view_complaint/">Complaints</a></li>
+          <li><a href="#change-password">Change Password</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn-danger" href="/myapp/logout_get/">Logout</a>
+    </div>
+  </header>
+
+  <main class="main mt-5 pt-4">
+    <section id="dashboard" class="container mt-4">
+
+     {% block  body %}
+
+      {% endblock %}
+
+
+
+         </section>
+
+
+  <footer class="footer mt-5 py-3 bg-dark text-white text-center">
+    <p class="mb-0">&copy; 2025 OrphanAid. All rights reserved.</p>
+  </footer>
+
+  <script src="/static/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

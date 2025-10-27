@@ -1,0 +1,505 @@
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#  <meta charset="utf-8">#}
+{#  <meta content="width=device-width, initial-scale=1.0" name="viewport">#}
+{#  <title>OrphanAid - View Members</title>#}
+{#  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">#}
+{#  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">#}
+{#  <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet">#}
+{#  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">#}
+{#  <style>#}
+{#    body {#}
+{#      font-family: 'Poppins', sans-serif;#}
+{#      background-color: #f8f9fa;#}
+{#      color: #333;#}
+{#      min-height: 100vh;#}
+{#      margin: 0;#}
+{#      padding: 0;#}
+{#        background: url('https://www.elegantthemes.com/blog/wp-content/uploads/2013/09/bg-9-full.jpg')no-repeat center fixed;#}
+{#        background-size: cover;#}
+{#    }#}
+{##}
+{#    /* Navbar */#}
+{#    .navbar {#}
+{#      background-color: #2c3e50;#}
+{#      padding: 15px 0;#}
+{#      position: fixed;#}
+{#      width: 100%;#}
+{#      top: 0;#}
+{#      z-index: 1000;#}
+{#      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);#}
+{#    }#}
+{##}
+{#    .navbar .container {#}
+{#      max-width: 1200px;#}
+{#      margin: 0 auto;#}
+{#      padding: 0 20px;#}
+{#      display: flex;#}
+{#      justify-content: space-between;#}
+{#      align-items: center;#}
+{#    }#}
+{##}
+{#    .navbar .logo {#}
+{#      color: #fff;#}
+{#      font-size: 24px;#}
+{#      font-weight: 600;#}
+{#      text-decoration: none;#}
+{#    }#}
+{##}
+{#    .navbar .nav-links {#}
+{#      list-style: none;#}
+{#      display: flex;#}
+{#      gap: 20px;#}
+{#      margin: 0;#}
+{#      padding: 0;#}
+{#    }#}
+{##}
+{#    .navbar .nav-links li a {#}
+{#      color: #fff;#}
+{#      text-decoration: none;#}
+{#      font-size: 16px;#}
+{#      font-weight: 500;#}
+{#      transition: color 0.3s, transform 0.3s;#}
+{#    }#}
+{##}
+{#    .navbar .nav-links li a:hover,#}
+{#    .navbar .nav-links li a.active {#}
+{#      color: #3498db;#}
+{#      transform: translateY(-2px);#}
+{#    }#}
+{##}
+{#    .navbar .btn-logout {#}
+{#      background: #dc3545;#}
+{#      color: #fff;#}
+{#      padding: 8px 20px;#}
+{#      border-radius: 50px;#}
+{#      font-weight: 500;#}
+{#      font-size: 14px;#}
+{#      text-decoration: none;#}
+{#      transition: background 0.3s, transform 0.3s;#}
+{#    }#}
+{##}
+{#    .navbar .btn-logout:hover {#}
+{#      background: #c82333;#}
+{#      transform: translateY(-2px);#}
+{#    }#}
+{##}
+{#    /* Main Content */#}
+{#    .main-content {#}
+{#      min-height: 100vh;#}
+{#      display: flex;#}
+{#      justify-content: center;#}
+{#      align-items: center;#}
+{#      padding: 100px 20px 40px;#}
+{#    }#}
+{##}
+{#    .card {#}
+{#      border-radius: 12px;#}
+{#      border: none;#}
+{#      background: #fff;#}
+{#      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);#}
+{#      width: 100%;#}
+{#      max-width: 1000px;#}
+{#      padding: 30px;#}
+{#    }#}
+{##}
+{#    .card h4 {#}
+{#      color: #2c3e50;#}
+{#      font-size: 28px;#}
+{#      font-weight: 700;#}
+{#      text-align: center;#}
+{#      margin-bottom: 30px;#}
+{#    }#}
+{##}
+{#    .table-responsive {#}
+{#      margin-top: 20px;#}
+{#    }#}
+{##}
+{#    .table {#}
+{#      background-color: #fff;#}
+{#      border-radius: 8px;#}
+{#      overflow: hidden;#}
+{#    }#}
+{##}
+{#    .table thead {#}
+{#      background: linear-gradient(90deg, #3498db, #2980b9);#}
+{#      color: #fff;#}
+{#    }#}
+{##}
+{#    .table thead th {#}
+{#      font-weight: 600;#}
+{#      font-size: 16px;#}
+{#      padding: 15px;#}
+{#      border: none;#}
+{#    }#}
+{##}
+{#    .table tbody tr {#}
+{#      transition: background 0.3s;#}
+{#    }#}
+{##}
+{#    .table tbody tr:hover {#}
+{#      background-color: #f8f9fa;#}
+{#    }#}
+{##}
+{#    .table tbody td {#}
+{#      font-size: 14px;#}
+{#      font-weight: 500;#}
+{#      color: #333;#}
+{#      padding: 15px;#}
+{#      vertical-align: middle;#}
+{#      border-color: #e9ecef;#}
+{#    }#}
+{##}
+{#    .table .text-warning {#}
+{#      color: #f39c12 !important;#}
+{#      transition: transform 0.3s;#}
+{#    }#}
+{##}
+{#    .table .text-warning:hover {#}
+{#      transform: scale(1.2);#}
+{#    }#}
+{##}
+{#    .table .text-danger {#}
+{#      color: #dc3545 !important;#}
+{#      transition: transform 0.3s;#}
+{#    }#}
+{##}
+{#    .table .text-danger:hover {#}
+{#      transform: scale(1.2);#}
+{#    }#}
+{##}
+{#    .alert {#}
+{#      border-radius: 8px;#}
+{#      font-size: 14px;#}
+{#      font-weight: 500;#}
+{#      margin-bottom: 20px;#}
+{#    }#}
+{##}
+{#    .alert-dismissible .btn-close {#}
+{#      padding: 15px;#}
+{#    }#}
+{##}
+{#    /* DataTable Search */#}
+{#    .dataTables_filter input {#}
+{#      border-radius: 50px;#}
+{#      padding: 8px 15px;#}
+{#      border: 1px solid #e9ecef;#}
+{#      font-size: 14px;#}
+{#      width: 250px;#}
+{#    }#}
+{##}
+{#    .dataTables_filter label {#}
+{#      font-weight: 500;#}
+{#      color: #333;#}
+{#    }#}
+{##}
+{#    /* Responsive Design */#}
+{#    @media (max-width: 768px) {#}
+{#      .card {#}
+{#        padding: 20px;#}
+{#      }#}
+{##}
+{#      .card h4 {#}
+{#        font-size: 24px;#}
+{#      }#}
+{##}
+{#      .table thead th,#}
+{#      .table tbody td {#}
+{#        font-size: 13px;#}
+{#        padding: 10px;#}
+{#      }#}
+{##}
+{#      .navbar .container {#}
+{#        flex-direction: column;#}
+{#        align-items: flex-start;#}
+{#      }#}
+{##}
+{#      .navbar .nav-links {#}
+{#        flex-direction: column;#}
+{#        gap: 10px;#}
+{#        margin-top: 10px;#}
+{#      }#}
+{##}
+{#      .navbar .btn-logout {#}
+{#        margin-top: 10px;#}
+{#      }#}
+{##}
+{#      .dataTables_filter input {#}
+{#        width: 100%;#}
+{#      }#}
+{#    }#}
+{##}
+{#    @media (max-width: 480px) {#}
+{#      .card h4 {#}
+{#        font-size: 20px;#}
+{#      }#}
+{##}
+{#      .table thead th,#}
+{#      .table tbody td {#}
+{#        font-size: 12px;#}
+{#        padding: 8px;#}
+{#      }#}
+{##}
+{#      .navbar .logo {#}
+{#        font-size: 20px;#}
+{#      }#}
+{#    }#}
+{#  </style>#}
+{#</head>#}
+{#<body>#}
+{#  <!-- Navbar -->#}
+{#  <header class="navbar">#}
+{#    <div class="container">#}
+{#      <a href="#" class="logo">OrphanAid</a>#}
+{#      <nav class="navmenu">#}
+{#        <ul class="nav-links">#}
+{#          <li><a href="/myapp/orphanagehome/" class="active">Dashboard</a></li>#}
+{#          <li><a href="/myapp/viewcategories/">Manage Category</a></li>#}
+{#          <li><a href="/myapp/changepassword_get/">Change Password</a></li>#}
+{#        </ul>#}
+{#      </nav>#}
+{#      <a class="btn-logout" href="/myapp/logout_get/">Logout</a>#}
+{#    </div>#}
+{#  </header>#}
+
+{% extends "orphanage/index2.html" %}
+{% block body %}
+
+<!-- CDNs for Bootstrap, Tailwind CSS, Font Awesome, Animate.css, and jQuery (for DataTables) -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.tailwindcss.com/3.4.1" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css">
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+
+<div class="container py-8 min-h-screen bg-gradient-to-br from-blue-100 via-purple-50 to-pink-100">
+  <div class="card mx-auto shadow-2xl border-0 rounded-3xl overflow-hidden backdrop-blur-lg bg-white/30">
+    <div class="card-header bg-blue-600 text-white d-flex justify-content-between align-items-center rounded-top p-4">
+      <h4 class="mb-0 text-5xl font-bold text-shadow-lg animate__animated animate__fadeInDown animate__slower">
+        <i class="fas fa-list-ul me-2"></i>View Categories
+      </h4>
+      <a href="/myapp/categoriesget/" class="btn btn-light btn-sm">
+        <i class="fas fa-plus-circle me-1"></i>Add New
+      </a>
+    </div>
+
+    <div class="card-body p-8">
+      <!-- Messages -->
+      {% if messages %}
+      <div class="mb-4">
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show animate__animated animate__fadeIn" role="alert">
+          {{ message }}
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      <!-- Top controls -->
+      <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap">
+        <!-- Show entries -->
+        <div class="d-flex align-items-center mb-2">
+          <label class="me-2 mb-0 text-gray-700">Show</label>
+          <select id="entriesSelect" class="form-select form-select-sm bg-white/70 border-gray-300" style="width: 80px;">
+            <option value="5">5</option>
+            <option value="10" selected>10</option>
+            <option value="25">25</option>
+            <option value="50">50</option>
+          </select>
+          <label class="ms-2 mb-0 text-gray-700">entries</label>
+        </div>
+
+        <!-- Search bar -->
+        <div class="input-group mb-2" style="width: 300px;">
+          <span class="input-group-text bg-white/70 border-gray-300"><i class="fas fa-search text-gray-500"></i></span>
+          <input type="text" id="tableSearch" class="form-control bg-white/70 border-gray-300" placeholder="Search categories...">
+        </div>
+      </div>
+
+      <!-- Table -->
+      <div class="table-responsive">
+        <table id="categoryTable" class="table table-striped table-hover align-middle w-full">
+          <thead class="table-primary bg-blue-100/50 text-gray-700">
+            <tr>
+              <th class="p-4" style="width: 10%;"><i class="fas fa-hashtag mr-2"></i>#</th>
+              <th class="p-4" style="width: 40%;"><i class="fas fa-tag mr-2"></i>Category Name</th>
+              <th class="p-4" style="width: 30%;"><i class="fas fa-boxes mr-2"></i>Quantity</th>
+              <th class="p-4 text-center" style="width: 10%;"><i class="fas fa-edit mr-2"></i>Edit</th>
+              <th class="p-4 text-center" style="width: 10%;"><i class="fas fa-trash-alt mr-2"></i>Delete</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for i in data %}
+            <tr class="bg-white/70 hover:bg-blue-50/80 transition-all duration-300 animate__animated animate__fadeInUp" >
+              <td class="p-4"><span class="badge bg-secondary">{{ forloop.counter }}</span></td>
+              <td class="p-4 fw-semibold">{{ i.categories_name }}</td>
+              <td class="p-4"><span class="badge bg-info">{{ i.quantity }}</span></td>
+              <td class="p-4 text-center">
+                <a href="/myapp/editcategory/{{ i.id }}" class="btn btn-sm btn-outline-warning me-1" title="Edit">
+                  <i class="fas fa-pencil-alt"></i>
+                </a>
+              </td>
+              <td class="p-4 text-center">
+                <a href="/myapp/deletecategories/{{ i.id }}" class="btn btn-sm btn-outline-danger" title="Delete" onclick="return confirm('Are you sure you want to delete this category?')">
+                  <i class="fas fa-trash-alt"></i>
+                </a>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Pagination -->
+      <div class="d-flex justify-content-between align-items-center mt-4 flex-wrap">
+        <div id="tableInfo" class="small text-muted"></div>
+        <div id="paginationControls" class="d-flex"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Custom CSS -->
+<style>
+  body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, #e0e7ff, #fce7f3);
+  }
+  .card {
+    transition: transform 0.4s ease-in-out, box-shadow 0.4s ease-in-out;
+    backdrop-filter: blur(10px);
+  }
+  .card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  }
+  .card-header {
+    background: linear-gradient(90deg, #2563eb, #1e40af);
+  }
+  .text-shadow-lg {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  }
+  .table th, .table td {
+    vertical-align: middle;
+    border: none;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  }
+  .table thead th {
+    font-weight: 600;
+    font-size: 1.1rem;
+  }
+  .table tbody td {
+    font-size: 1rem;
+  }
+  .table a i {
+    transition: transform 0.3s ease;
+  }
+  .table a:hover i {
+    transform: scale(1.2);
+  }
+  .rounded-3xl {
+    border-radius: 1.75rem;
+  }
+  .page-btn {
+    transition: all 0.3s ease;
+  }
+  .page-btn:hover {
+    transform: scale(1.1);
+  }
+  @media (max-width: 768px) {
+    .table-responsive {
+      font-size: 0.9rem;
+    }
+    .card-body {
+      padding: 1.5rem;
+    }
+    .input-group {
+      width: 100% !important;
+    }
+    h4.text-5xl {
+      font-size: 2.5rem;
+    }
+  }
+  .animate__animated.animate__fadeInDown, .animate__animated.animate__fadeInUp {
+    --animate-duration: 1s;
+  }
+</style>
+
+<!-- Custom JavaScript for DataTables -->
+<script>
+  $(document).ready(function () {
+    var table = $("#categoryTable").DataTable({
+      dom: "t", // hide default controls, we'll use custom ones
+      order: [[0, "asc"]],
+      pageLength: 10
+    });
+
+    // Custom search
+    $("#tableSearch").on("keyup", function () {
+      table.search(this.value).draw();
+    });
+
+    // Custom show entries
+    $("#entriesSelect").on("change", function () {
+      var val = parseInt($(this).val());
+      table.page.len(val).draw();
+    });
+
+    // Pagination + info
+    function updateTableInfo() {
+      var info = table.page.info();
+      $("#tableInfo").text(
+        `Showing ${info.start + 1} to ${info.end} of ${info.recordsDisplay} entries`
+      );
+
+      var pagination = "";
+      for (var i = 0; i < info.pages; i++) {
+        pagination +=
+          `<button class="btn btn-sm ${i === info.page ? 'btn-primary' : 'btn-outline-primary'} me-1 page-btn" data-page="${i}">${i + 1}</button>`;
+      }
+      $("#paginationControls").html(pagination);
+    }
+
+    // Handle pagination clicks
+    $(document).on("click", ".page-btn", function () {
+      var page = $(this).data("page");
+      table.page(page).draw("page");
+      updateTableInfo();
+    });
+
+    // Initial load
+    updateTableInfo();
+
+    table.on("draw", function () {
+      updateTableInfo();
+    });
+  });
+</script>
+
+{% endblock %}
+{##}
+{#  <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>#}
+{#  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>#}
+{#  <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>#}
+{#  <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>#}
+{#  <script>#}
+{#    $(document).ready(function () {#}
+{#      $("#memberTable").DataTable({#}
+{#        language: {#}
+{#          search: "",#}
+{#          searchPlaceholder: "Search members...",#}
+{#        },#}
+{#        pageLength: 10,#}
+{#        lengthMenu: [5, 10, 25, 50],#}
+{#        order: [[0, "asc"]]#}
+{#      });#}
+{#    });#}
+{#  </script>#}
+{#</body>#}
+{#</html>#}

@@ -1,0 +1,108 @@
+{% extends "admin/index.html" %}
+{% block body %}
+  <!-- Main Content -->
+  <div class="main-content">
+    <div class="card p-4 shadow-lg rounded-4">
+      <h4 class="mb-4">View Donors</h4>
+
+      {% if messages %}
+      <div>
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+          {{ message }}
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      <!-- DataTable -->
+      <div class="table-responsive">
+        <table id="memberTable" class="table table-bordered table-striped align-middle">
+          <thead class="table-primary text-center">
+            <tr>
+              <th>#</th>
+              <th>Name</th>
+              <th>Date of Birth</th>
+              <th>Gender</th>
+              <th>Contacts</th>
+              <th>Address</th>
+              <th>Status</th>
+              <th>Approve/Reject</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for i in data %}
+            <tr>
+              <td>{{ forloop.counter }}</td>
+              <td>
+                <img src="{{ i.photo }}" alt="photo" width="50" height="50" class="rounded-circle me-2">
+                {{ i.name }}
+              </td>
+              <td>{{ i.DOB }}</td>
+              <td>{{ i.gender }}</td>
+              <td>
+                <i class="bi bi-envelope-fill text-primary"></i> {{ i.email }} <br>
+                <i class="bi bi-telephone-fill text-success"></i> {{ i.phone_no }}
+              </td>
+              <td>
+                <i class="bi bi-geo-alt-fill text-danger"></i>
+                {{ i.place }}, {{ i.post }}, {{ i.pin }} <br>
+                {{ i.district }}
+              </td>
+              <td>
+                <i class="bi bi-person-badge-fill text-info"></i> {{ i.status }}
+              </td>
+              <td class="text-center">
+                <a class="btn btn-success btn-sm" href="/myapp/approvedonors/{{ i.id }}" onclick="return confirm('Approve this donor?')">Accept</a>
+                <a class="btn btn-danger btn-sm" href="/myapp/rejecteddonors/{{ i.id }}" onclick="return confirm('Reject this donor?')">Reject</a>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+
+
+  <!-- Scripts -->
+  <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+  <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+  <script>
+    $(document).ready(function () {
+      let table = $("#memberTable").DataTable({
+        language: {
+          search: "",
+          searchPlaceholder: "Search donors...",
+        },
+        pageLength: 10,
+        lengthMenu: [5, 10, 25, 50],
+        order: [[0, "asc"]],
+        scrollX: false,
+        paging: true,
+        info: true
+      });
+
+      // Arrange search + show entries nicely
+      $("#memberTable_wrapper .dataTables_length").addClass("col-md-6 mb-2");
+      $("#memberTable_wrapper .dataTables_filter").addClass("col-md-6 mb-2 text-end");
+      $("#memberTable_wrapper .row:first").addClass("align-items-center mb-3");
+    });
+  </script>
+
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
+
+  <!-- CSS to hide scrollbars -->
+  <style>
+    #memberTable_wrapper {
+      overflow-x: hidden !important;
+      overflow-y: hidden !important;
+    }
+  </style>
+{% endblock %}
